@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% comment %} header {% endcomment %}
+    <header>
+        {% include "includes/header.html" %}
+    </header>
+
+    <body>
+        {% block content %} 
+
+            {% comment %} content for each page {% endcomment %}
+
+        {% endblock content %}
+
+
+    {% comment %} footer page {% endcomment %}
+        <div class="site-footer">
+            {% include "includes/footer.html" %}
+        <div>
+
+    {% comment %} preloader page {% endcomment %}
+        {% include "includes\preloader.html" %}
+
+    </body>
+    
+
+</html>

@@ -38,10 +38,10 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    
-    "Account.app.AccountConfig",
-    "Index.app.IndexConfig",
-]
+        
+    "Account.apps.AccountConfig",
+    "Index.apps.IndexConfig",
+    ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
