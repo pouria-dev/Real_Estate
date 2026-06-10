@@ -11,26 +11,33 @@ class MyUserAdmin(UserAdmin):
 
     list_display = (
         "phone_number",
+        "full_name",
+        "role",
+        "is_verified",
         "is_staff",
-        "is_superuser",
         "is_active",
+        "created_at",
     )
 
     list_filter = (
+        "role",
+        "is_verified",
         "is_staff",
-        "is_superuser",
         "is_active",
     )
 
-    search_fields = ("phone_number",)
-    ordering = ("phone_number",)
+    search_fields = ("phone_number", "full_name")
+    ordering = ("-created_at",)
 
     fieldsets = (
         (None, {
             "fields": ("phone_number", "password")
         }),
         ("اطلاعات شخصی", {
-            "fields": ("date_of_birth",)
+            "fields": ("full_name", "avatar", "date_of_birth")
+        }),
+        ("نقش و تایید", {
+            "fields": ("role", "is_verified")
         }),
         ("دسترسی‌ها", {
             "fields": (
@@ -50,9 +57,12 @@ class MyUserAdmin(UserAdmin):
                 "phone_number",
                 "password1",
                 "password2",
+                "full_name",
+                "role",
                 "is_staff",
-                "is_superuser",
                 "is_active",
             ),
         }),
     )
+
+    readonly_fields = ("created_at",)
