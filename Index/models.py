@@ -1,11 +1,36 @@
 from django.db import models
 
+from django.db import models
+
+
 class Property(models.Model):
-    name = models.CharField(max_length=20 , help_text="max len 30")
-    metrage = models.FloatField(default=0.0 ,verbose_name=(_("متراژ")))
-    
-    discription = models.TextField()
-    image = models.ImageField(upload_to="\files\images" , blank=True)
-    coast = models.IntegerField(default=None) 
-    
-    
+
+    name = models.CharField(
+        max_length=100,
+        verbose_name="عنوان آگهی"
+    )
+
+    area = models.FloatField(
+        verbose_name="متراژ"
+    )
+
+    description = models.TextField(
+        verbose_name="توضیحات"
+    )
+
+    image = models.ImageField(
+        upload_to="properties/images/",
+        blank=True,
+        null=True
+    )
+
+    price = models.PositiveBigIntegerField(
+        verbose_name="قیمت"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.name
