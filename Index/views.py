@@ -8,9 +8,10 @@ class HomeView(ListView):
     context_object_name = "properties"
 
 
+
 class DetailProperty(DetailView): 
     model = Property
-    template_name = ""
+    template_name = "detailproperty.html"
     context_object_name = "property"
     
     def get_object(self, **kwargs):

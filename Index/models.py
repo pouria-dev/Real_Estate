@@ -1,5 +1,4 @@
 from django.db import models
-
 from django.db import models
 
 
@@ -33,7 +32,8 @@ class Property(models.Model):
 
 
     price = models.PositiveBigIntegerField(
-        verbose_name="قیمت"
+        verbose_name="قیمت" , 
+        default=0000
     )
 
     created_at = models.DateTimeField(
