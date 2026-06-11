@@ -9,7 +9,7 @@ class HomeView(ListView):
 
 
 
-class DetailProperty(DetailView): 
+class DetailPropertyView(DetailView): 
     model = Property
     template_name = "detailproperty.html"
     context_object_name = "property"
@@ -24,4 +24,45 @@ class DetailProperty(DetailView):
                 city = self.object.city
         ).exclude(id=self.object.id)[:3]
         return context
-         
+
+
+
+
+class PropertyListView(ListView):
+    model = Property
+    template_name = "listproperties.html"
+    context_object_name = "properties"
+    paginate_by = 9
+
+    def get_queryset(self):
+        queryset = Property.objects.all().order_by('-created_at')
+
+        # فیلتر جستجو
+        q = self.request.GET.get('q')
+        if q:
+            queryset = queryset.filter(title__icontains=q) | \
+                       queryset.filter(city__icontains=q)
+
+        # فیلتر نوع (فروش / اجاره)
+        property_type = self.request.GET.get('type')
+        if property_type:
+            queryset = queryset.filter(property_type=property_type)
+
+        # فیلتر قیمت
+        min_price = self.request.GET.get('min_price')
+        max_price = self.request.GET.get('max_price')
+        if min_price:
+            queryset = queryset.filter(price__gte=min_price)
+        if max_price:
+            queryset = queryset.filter(price__lte=max_price)
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # مقادیر فیلتر رو برگردون تا توی فرم نمایش داده بشن
+        context['q'] = self.request.GET.get('q', '')
+        context['type'] = self.request.GET.get('type', '')
+        context['min_price'] = self.request.GET.get('min_price', '')
+        context['max_price'] = self.request.GET.get('max_price', '')
+        return context
