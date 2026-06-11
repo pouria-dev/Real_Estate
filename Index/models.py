@@ -23,6 +23,14 @@ class Property(models.Model):
         blank=True,
         null=True
     )
+    
+    city = models.CharField(
+        max_length=50 , 
+        verbose_name="شهر",
+        blank=True , 
+        null= True)
+
+
 
     price = models.PositiveBigIntegerField(
         verbose_name="قیمت"
