@@ -118,18 +118,22 @@
           <div class="col-12">
             <div class="property-slider-wrap">
               <div class="property-slider">
+
+                <!-- .item start -->
+
+                {% for object in properties %}
                 <div class="property-item">
                   <a href="property-single.html" class="img">
-                    <img src="{% static "images/img_1.jpg" %}" alt="Image" class="img-fluid" />
+                    <img src="{{object.image.url}}" alt="Image" class="img-fluid" />
                   </a>
 
                   <div class="property-content">
-                    <div class="price mb-2"><span>$1,291,000</span></div>
+                    <div class="price mb-2"><span>{{object.price}}تومان</span></div>
                     <div>
                       <span class="d-block mb-2 text-black-50"
                         >5232 California Fake, Ave. 21BC</span
                       >
-                      <span class="city d-block mb-3">California, USA</span>
+                      <span class="city d-block mb-3">{{object.name}}</span>
 
                       <div class="specs d-flex mb-4">
                         <span class="d-block d-flex align-items-center me-3">
@@ -150,7 +154,9 @@
                     </div>
                   </div>
                 </div>
-                <!-- .item -->
+                <!-- .item end -->
+
+                {% endfor %}
 
     
 
@@ -505,7 +511,7 @@
       <div class="container">
         <div class="row justify-content-center text-center mb-5">
           <div class="col-lg-6 mb-5">
-            <h2 class="font-weight-bold heading text-primary mb-4">
+           ~ <h2 class="font-weight-bold heading text-primary mb-4">
               Our Agents
             </h2>
             <p class="text-black-50">
