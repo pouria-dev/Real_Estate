@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود | Property{% endblock %}
+
+{% block content %}
+
+<div class="hero page-inner overlay" style="background-image: url('{% static "images/hero_bg_1.jpg" %}')">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-lg-9 text-center mt-5">
+        <h1 class="heading" data-aos="fade-up">ورود به حساب</h1>
+        <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
+          <ol class="breadcrumb text-center justify-content-center">
+            <li class="breadcrumb-item"><a href="{% url 'index:home' %}">خانه</a></li>
+            <li class="breadcrumb-item active text-white-50">ورود</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+          <div class="card-body">
+
+            <h3 class="text-primary fw-bold mb-1">خوش برگشتی</h3>
+            <p class="text-black-50 mb-4">با شماره موبایل وارد شوید</p>
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger rounded-3">
+              {{ form.non_field_errors.0 }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'user:login' %}">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="form-label fw-bold">شماره موبایل</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                  <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold">رمز عبور</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                  <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                  <label class="form-check-label text-black-50" for="remember">مرا به خاطر بسپار</label>
+                </div>
+                <a href="#" class="text-primary small">فراموشی رمز عبور؟</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 btn-lg">ورود</button>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center text-black-50 mb-0">
+              حساب ندارید؟
+              <a href="{% url 'user:register' %}" class="text-primary fw-bold">ثبت‌نام کنید</a>
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

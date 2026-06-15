@@ -37,18 +37,18 @@ class PropertyListView(ListView):
     def get_queryset(self):
         queryset = Property.objects.all().order_by('-created_at')
 
-        # فیلتر جستجو
+        # searching filter
         q = self.request.GET.get('q')
         if q:
             queryset = queryset.filter(title__icontains=q) | \
                        queryset.filter(city__icontains=q)
 
-        # فیلتر نوع (فروش / اجاره)
+        # selling filter
         property_type = self.request.GET.get('type')
         if property_type:
             queryset = queryset.filter(property_type=property_type)
 
-        # فیلتر قیمت
+        # price filter
         min_price = self.request.GET.get('min_price')
         max_price = self.request.GET.get('max_price')
         if min_price:
@@ -60,7 +60,6 @@ class PropertyListView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # مقادیر فیلتر رو برگردون تا توی فرم نمایش داده بشن
         context['q'] = self.request.GET.get('q', '')
         context['type'] = self.request.GET.get('type', '')
         context['min_price'] = self.request.GET.get('min_price', '')

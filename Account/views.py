@@ -1,3 +1,45 @@
-from django.shortcuts import render
+# accounts/views.py
 
-# Create your views here.
+from django.contrib.auth import login
+from django.contrib.auth.mixins import 
+from django.shortcuts import redirect
+from django.views.generic import FormView
+
+from .forms import LoginForm, RegisterForm
+from Index.models import Property
+
+
+class LoginView(FormView):
+    template_name = 'login.html'
+    form_class = LoginForm
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            pass # return redirect('dashboard')
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        login(self.request, form.get_user())
+        next_url = self.request.GET.get('next', 'dashboard')
+        return redirect(next_url)
+
+    def form_invalid(self, form):
+        return self.render_to_response(self.get_context_data(form=form))
+
+
+class RegisterView(FormView):
+    template_name = 'register.html'
+    form_class = RegisterForm
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            pass # return redirect('dashboard')
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        user = form.save()
+        login(self.request, user)
+        return None#redirect('dashboard')
+
+    def form_invalid(self, form):
+        return self.render_to_response(self.get_context_data(form=form))
