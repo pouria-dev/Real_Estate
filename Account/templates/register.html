@@ -38,7 +38,7 @@
             </div>
             {% endif %}
 
-            <form method="POST" action="{% url 'register' %}">
+            <form method="POST" action="{% url 'user:register' %}">
               {% csrf_token %}
 
               <!-- نوع کاربر -->

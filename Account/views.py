@@ -1,7 +1,6 @@
 # accounts/views.py
 
 from django.contrib.auth import login
-from django.contrib.auth.mixins import 
 from django.shortcuts import redirect
 from django.views.generic import FormView
 
@@ -39,7 +38,7 @@ class RegisterView(FormView):
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        return None#redirect('dashboard')
+        return None #redirect('dashboard')
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
