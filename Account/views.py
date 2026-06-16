@@ -3,11 +3,11 @@
 from django.contrib.auth import login
 from django.shortcuts import redirect
 from django.views.generic import FormView
-
-from .forms import LoginForm, RegisterForm
+from .forms import LoginForm, RegisterForm,PropertyForm
 from Index.models import Property
 from django.urls import reverse_lazy
-
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import TemplateView
 
 class LoginView(FormView):
     template_name = 'login.html'
@@ -43,3 +43,6 @@ class RegisterView(FormView):
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
+
+class DashboardView(TemplateView,LoginRequiredMixin):
+    template_name = "dashboard.html"

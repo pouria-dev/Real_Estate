@@ -1,7 +1,7 @@
 from django import forms
 from .models import MyUser
 from django.contrib.auth import authenticate
-
+from Index.models import Property
 
 class RegisterForm(forms.ModelForm):
     password1 = forms.CharField(widget=forms.PasswordInput, label="رمز عبور")
@@ -53,3 +53,11 @@ class LoginForm(forms.Form):
 
     def get_user(self):
         return getattr(self, "user", None)
+    
+    
+class PropertyForm(forms.ModelForm):
+    class Meta:
+        model = Property
+        fields = ("name","area" , "description", "image" , "city" ,"price")
+        
+    
