@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ثبت آگهی جدید{% endblock %}
+
+{% block content %}
+
+<div class="hero page-inner overlay" style="background-image: url('{% static "images/hero_bg_1.jpg" %}')">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-lg-9 text-center mt-5">
+        <h1 class="heading" data-aos="fade-up">ثبت آگهی جدید</h1>
+        <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="200">
+          <ol class="breadcrumb text-center justify-content-center">
+            <li class="breadcrumb-item"><a href="{% url 'index:home' %}">خانه</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'user:dashboard' %}">داشبورد</a></li>
+            <li class="breadcrumb-item active text-white-50">ثبت آگهی</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} rounded-3 mb-4">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-lg-5">
+
+            <form method="POST" enctype="multipart/form-data" action="{% url 'user:property_create' %}">
+              {% csrf_token %}
+
+              <!-- اطلاعات اصلی -->
+              <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">اطلاعات اصلی</h5>
+              <div class="row g-3 mb-4">
+
+                <div class="col-12">
+                  <label class="form-label fw-bold">عنوان آگهی <span class="text-danger">*</span></label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                    <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">نوع معامله <span class="text-danger">*</span></label>
+                  {{ form.property_type }}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">نوع ملک <span class="text-danger">*</span></label>
+                  {{ form.property_category }}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">قیمت (تومان) <span class="text-danger">*</span></label>
+                  {{ form.price }}
+                  {% if form.price.errors %}
+                    <div class="text-danger small mt-1">{{ form.price.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">متراژ (متر مربع) <span class="text-danger">*</span></label>
+                  {{ form.area }}
+                  {% if form.area.errors %}
+                    <div class="text-danger small mt-1">{{ form.area.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+              </div>
+
+              <!-- موقعیت مکانی -->
+              <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">موقعیت مکانی</h5>
+              <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">شهر <span class="text-danger">*</span></label>
+                  {{ form.city }}
+                  {% if form.city.errors %}
+                    <div class="text-danger small mt-1">{{ form.city.errors.0 }}</div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">آدرس</label>
+                  {{ form.address }}
+                </div>
+
+              </div>
+
+              <!-- مشخصات ملک -->
+              <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">مشخصات ملک</h5>
+              <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">تعداد اتاق</label>
+                  {{ form.bedrooms }}
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">طبقه</label>
+                  {{ form.floor }}
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+                  <div class="d-flex flex-column gap-2 w-100">
+                    <div class="form-check">
+                      {{ form.has_parking }}
+                      <label class="form-check-label fw-bold" for="{{ form.has_parking.id_for_label }}">پارکینگ</label>
+                    </div>
+                    <div class="form-check">
+                      {{ form.has_elevator }}
+                      <label class="form-check-label fw-bold" for="{{ form.has_elevator.id_for_label }}">آسانسور</label>
+                    </div>
+                    <div class="form-check">
+                      {{ form.has_storage }}
+                      <label class="form-check-label fw-bold" for="{{ form.has_storage.id_for_label }}">انباری</label>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- توضیحات -->
+              <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">توضیحات</h5>
+              <div class="mb-4">
+                {{ form.description }}
+                {% if form.description.errors %}
+                  <div class="text-danger small mt-1">{{ form.description.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <!-- تصویر -->
+              <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">تصویر ملک</h5>
+              <div class="mb-5">
+                {{ form.image }}
+                <small class="text-black-50 d-block mt-1">اولین تصویر به عنوان تصویر اصلی نمایش داده می‌شود.</small>
+                {% if form.image.errors %}
+                  <div class="text-danger small mt-1">{{ form.image.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <!-- دکمه‌ها -->
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-primary btn-lg px-5">ثبت آگهی</button>
+                <a href="{% url 'user:dashboard' %}" class="btn btn-outline-secondary btn-lg">انصراف</a>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

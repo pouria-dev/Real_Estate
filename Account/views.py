@@ -44,5 +44,16 @@ class RegisterView(FormView):
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
 
-class DashboardView(TemplateView,LoginRequiredMixin):
+class DashboardView(LoginRequiredMixin,TemplateView):
     template_name = "dashboard.html"
+
+class CreatePropertyView(LoginRequiredMixin,FormView):
+    template_name = "createproperty.html"
+    form_class = PropertyForm
+    
+    success_url = reverse_lazy("user:dashboard")
+    
+    def form_valid(self, form):
+        form.save()
+        return super().form_valid(form)
+    
