@@ -6,6 +6,7 @@ from django.views.generic import FormView
 
 from .forms import LoginForm, RegisterForm
 from Index.models import Property
+from django.urls import reverse_lazy
 
 
 class LoginView(FormView):
@@ -32,13 +33,13 @@ class RegisterView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            pass # return redirect('dashboard')
+            return redirect(reverse_lazy("index:home"))
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        return None #redirect('dashboard')
+        return redirect(reverse_lazy("index:home")) #redirect('dashboard')
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
