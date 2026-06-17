@@ -1,9 +1,36 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}صفحه اصلی{% endblock title %}
+
 {% block content %}
 
-  <!-- Hero -->
+  <!-- آیکون دسترسی سریع به داشبورد -->
+  <div style="position: fixed; top: 80px; left: 20px; z-index: 999;">
+    {% if user.is_authenticated %}
+      <a href="{% url 'user:dashboard' %}"
+         title="{{ user.full_name|default:user.phone_number }}"
+         style="display:flex; align-items:center; justify-content:center;
+                width:45px; height:45px; border-radius:50%;
+                background:#3b5998; color:#fff; font-size:20px;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                text-decoration:none;">
+        <span class="icon-person"></span>
+      </a>
+    {% else %}
+      <a href="{% url 'user:login' %}"
+         title="ورود"
+         style="display:flex; align-items:center; justify-content:center;
+                width:45px; height:45px; border-radius:50%;
+                background:#3b5998; color:#fff; font-size:20px;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                text-decoration:none;">
+        <span class="icon-person"></span>
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- هیرو -->
   <div class="hero">
     <div class="hero-slide">
       <div class="img overlay" style="background-image: url('{% static "images/hero_bg_3.jpg" %}')"></div>
@@ -13,35 +40,30 @@
     <div class="container">
       <div class="row justify-content-center align-items-center">
         <div class="col-lg-9 text-center">
-          <h1 class="heading" data-aos="fade-up">
-            Easiest way to find your dream home
-          </h1>
-          <form
-            action="{% url 'index:properties' %}"
-            method="GET"
-            class="narrow-w form-search d-flex align-items-stretch mb-3"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <input type="text" name="q" class="form-control px-4" placeholder="Your ZIP code or City. e.g. New York" />
-            <button type="submit" class="btn btn-primary">Search</button>
+          <h1 class="heading" data-aos="fade-up">ساده‌ترین راه برای یافتن خانه رویایی‌ات</h1>
+          <form action="{% url 'index:properties' %}" method="GET"
+                class="narrow-w form-search d-flex align-items-stretch mb-3"
+                data-aos="fade-up" data-aos-delay="200">
+            <input type="text" name="q" class="form-control px-4"
+                   placeholder="شهر یا محله مورد نظر را وارد کنید..." />
+            <button type="submit" class="btn btn-primary">جستجو</button>
           </form>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Popular Properties -->
+  <!-- ملک‌های پیشنهادی -->
   <div class="section">
     <div class="container">
       <div class="row mb-5 align-items-center">
         <div class="col-lg-6">
-          <h2 class="font-weight-bold text-primary heading">Popular Properties</h2>
+          <h2 class="font-weight-bold text-primary heading">ملک‌های پیشنهادی</h2>
         </div>
         <div class="col-lg-6 text-lg-end">
           <p>
             <a href="{% url 'index:properties' %}" class="btn btn-primary text-white py-3 px-4">
-              View all properties
+              مشاهده همه ملک‌ها
             </a>
           </p>
         </div>
@@ -50,7 +72,6 @@
         <div class="col-12">
           <div class="property-slider-wrap">
             <div class="property-slider">
-
               {% for object in properties %}
               <div class="property-item">
                 <a href="{% url 'index:property' object.pk %}" class="img">
@@ -64,25 +85,24 @@
                     <div class="specs d-flex mb-4">
                       <span class="d-block d-flex align-items-center me-3">
                         <span class="icon-bed me-2"></span>
-                        <span class="caption">{{ object.bedrooms }} beds</span>
+                        <span class="caption">{{ object.bedrooms }} اتاق</span>
                       </span>
                       <span class="d-block d-flex align-items-center">
                         <span class="icon-bath me-2"></span>
-                        <span class="caption">{{ object.area }} m²</span>
+                        <span class="caption">{{ object.area }} متر</span>
                       </span>
                     </div>
-                    <a href="{% url 'index:property' object.pk %}" class="btn btn-primary py-2 px-3">See details</a>
+                    <a href="{% url 'index:property' object.pk %}" class="btn btn-primary py-2 px-3">مشاهده جزئیات</a>
                   </div>
                 </div>
               </div>
               {% empty %}
               <p class="text-muted text-center">هنوز آگهی‌ای ثبت نشده.</p>
               {% endfor %}
-
             </div>
             <div id="property-nav" class="controls" tabindex="0" aria-label="Carousel Navigation">
-              <span class="prev" data-controls="prev" aria-controls="property" tabindex="-1">Prev</span>
-              <span class="next" data-controls="next" aria-controls="property" tabindex="-1">Next</span>
+              <span class="prev" data-controls="prev" aria-controls="property" tabindex="-1">قبلی</span>
+              <span class="next" data-controls="next" aria-controls="property" tabindex="-1">بعدی</span>
             </div>
           </div>
         </div>
@@ -90,57 +110,57 @@
     </div>
   </div>
 
-  <!-- Features -->
+  <!-- ویژگی‌ها -->
   <section class="features-1">
     <div class="container">
       <div class="row">
         <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
           <div class="box-feature">
             <span class="flaticon-house"></span>
-            <h3 class="mb-3">Our Properties</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates, accusamus.</p>
-            <p><a href="#" class="learn-more">Learn More</a></p>
+            <h3 class="mb-3">ملک‌های ما</h3>
+            <p>بزرگ‌ترین پایگاه داده ملک در منطقه شما</p>
+            <p><a href="{% url 'index:properties' %}" class="learn-more">بیشتر بدانید</a></p>
           </div>
         </div>
         <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
           <div class="box-feature">
             <span class="flaticon-building"></span>
-            <h3 class="mb-3">Property for Sale</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates, accusamus.</p>
-            <p><a href="#" class="learn-more">Learn More</a></p>
+            <h3 class="mb-3">فروش ملک</h3>
+            <p>آگهی فروش خود را در چند دقیقه ثبت کنید</p>
+            <p><a href="{% url 'user:register' %}" class="learn-more">ثبت آگهی</a></p>
           </div>
         </div>
         <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
           <div class="box-feature">
             <span class="flaticon-house-3"></span>
-            <h3 class="mb-3">Real Estate Agent</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates, accusamus.</p>
-            <p><a href="#" class="learn-more">Learn More</a></p>
+            <h3 class="mb-3">مشاوران ملکی</h3>
+            <p>با بهترین مشاوران تأییدشده ارتباط بگیرید</p>
+            <p><a href="#" class="learn-more">بیشتر بدانید</a></p>
           </div>
         </div>
         <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
           <div class="box-feature">
             <span class="flaticon-house-1"></span>
-            <h3 class="mb-3">House for Sale</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates, accusamus.</p>
-            <p><a href="#" class="learn-more">Learn More</a></p>
+            <h3 class="mb-3">آگهی تأییدشده</h3>
+            <p>تمام آگهی‌ها توسط تیم ما بررسی می‌شوند</p>
+            <p><a href="#" class="learn-more">بیشتر بدانید</a></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- نظرات کاربران -->
   <div class="section sec-testimonials">
     <div class="container">
       <div class="row mb-5 align-items-center">
         <div class="col-md-6">
-          <h2 class="font-weight-bold heading text-primary mb-4 mb-md-0">Customer Says</h2>
+          <h2 class="font-weight-bold heading text-primary mb-4 mb-md-0">نظرات کاربران</h2>
         </div>
         <div class="col-md-6 text-md-end">
           <div id="testimonial-nav">
-            <span class="prev" data-controls="prev">Prev</span>
-            <span class="next" data-controls="next">Next</span>
+            <span class="prev" data-controls="prev">قبلی</span>
+            <span class="next" data-controls="next">بعدی</span>
           </div>
         </div>
       </div>
@@ -150,60 +170,52 @@
             <div class="testimonial">
               <img src="{% static 'images/person_1-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
               <div class="rate">
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
                 <span class="icon-star text-warning"></span>
               </div>
-              <h3 class="h5 text-primary mb-4">James Smith</h3>
-              <blockquote><p>&ldquo;Far far away, behind the word mountains...&rdquo;</p></blockquote>
-              <p class="text-black-50">Designer, Co-founder</p>
+              <h3 class="h5 text-primary mb-4">علی محمدی</h3>
+              <blockquote><p>&ldquo;با کمک این سایت خانه دلخواهم رو در کمتر از یک هفته پیدا کردم. واقعاً عالی بود.&rdquo;</p></blockquote>
+              <p class="text-black-50">خریدار ملک</p>
             </div>
           </div>
           <div class="item">
             <div class="testimonial">
               <img src="{% static 'images/person_2-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
               <div class="rate">
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
                 <span class="icon-star text-warning"></span>
               </div>
-              <h3 class="h5 text-primary mb-4">Mike Houston</h3>
-              <blockquote><p>&ldquo;Far far away, behind the word mountains...&rdquo;</p></blockquote>
-              <p class="text-black-50">Designer, Co-founder</p>
+              <h3 class="h5 text-primary mb-4">سارا رضایی</h3>
+              <blockquote><p>&ldquo;آگهی ملکم رو گذاشتم و ظرف سه روز با چند مشتری جدی تماس گرفتن. توصیه می‌کنم.&rdquo;</p></blockquote>
+              <p class="text-black-50">فروشنده ملک</p>
             </div>
           </div>
           <div class="item">
             <div class="testimonial">
               <img src="{% static 'images/person_3-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
               <div class="rate">
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
                 <span class="icon-star text-warning"></span>
               </div>
-              <h3 class="h5 text-primary mb-4">Cameron Webster</h3>
-              <blockquote><p>&ldquo;Far far away, behind the word mountains...&rdquo;</p></blockquote>
-              <p class="text-black-50">Designer, Co-founder</p>
+              <h3 class="h5 text-primary mb-4">رضا کریمی</h3>
+              <blockquote><p>&ldquo;فیلترهای جستجو خیلی دقیق و کاربردی هستن. راحت تونستم ملک مناسب رو پیدا کنم.&rdquo;</p></blockquote>
+              <p class="text-black-50">مستاجر</p>
             </div>
           </div>
           <div class="item">
             <div class="testimonial">
               <img src="{% static 'images/person_4-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
               <div class="rate">
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
+                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
                 <span class="icon-star text-warning"></span>
               </div>
-              <h3 class="h5 text-primary mb-4">Dave Smith</h3>
-              <blockquote><p>&ldquo;Far far away, behind the word mountains...&rdquo;</p></blockquote>
-              <p class="text-black-50">Designer, Co-founder</p>
+              <h3 class="h5 text-primary mb-4">مریم احمدی</h3>
+              <blockquote><p>&ldquo;به عنوان مشاور ملکی، این پلتفرم کمک زیادی به گسترش کارم کرده. مشتریان بیشتری دارم.&rdquo;</p></blockquote>
+              <p class="text-black-50">مشاور ملکی</p>
             </div>
           </div>
         </div>
@@ -211,17 +223,13 @@
     </div>
   </div>
 
-  <!-- About + Counters -->
+  <!-- درباره ما + آمار -->
   <div class="section section-4 bg-light">
     <div class="container">
       <div class="row justify-content-center text-center mb-5">
         <div class="col-lg-5">
-          <h2 class="font-weight-bold heading text-primary mb-4">
-            Let's find home that's perfect for you
-          </h2>
-          <p class="text-black-50">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          </p>
+          <h2 class="font-weight-bold heading text-primary mb-4">خانه ایده‌آل خود را پیدا کنید</h2>
+          <p class="text-black-50">با بزرگ‌ترین پایگاه داده ملک، جستجوی هوشمند و مشاوران تأییدشده، خرید و اجاره ملک را آسان کنید.</p>
         </div>
       </div>
       <div class="row justify-content-between mb-5">
@@ -234,22 +242,22 @@
           <div class="d-flex feature-h">
             <span class="wrap-icon me-3"><span class="icon-home2"></span></span>
             <div class="feature-text">
-              <h3 class="heading">2M Properties</h3>
-              <p class="text-black-50">Lorem ipsum dolor sit amet consectetur.</p>
+              <h3 class="heading">هزاران ملک</h3>
+              <p class="text-black-50">گسترده‌ترین بانک ملک در شهر شما</p>
             </div>
           </div>
           <div class="d-flex feature-h">
             <span class="wrap-icon me-3"><span class="icon-person"></span></span>
             <div class="feature-text">
-              <h3 class="heading">Top Rated Agents</h3>
-              <p class="text-black-50">Lorem ipsum dolor sit amet consectetur.</p>
+              <h3 class="heading">مشاوران برتر</h3>
+              <p class="text-black-50">مشاوران تأییدشده و معتبر در کنار شما</p>
             </div>
           </div>
           <div class="d-flex feature-h">
             <span class="wrap-icon me-3"><span class="icon-security"></span></span>
             <div class="feature-text">
-              <h3 class="heading">Legit Properties</h3>
-              <p class="text-black-50">Lorem ipsum dolor sit amet consectetur.</p>
+              <h3 class="heading">آگهی معتبر</h3>
+              <p class="text-black-50">تمام آگهی‌ها بررسی و تأیید می‌شوند</p>
             </div>
           </div>
         </div>
@@ -258,25 +266,25 @@
         <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
           <div class="counter-wrap mb-5 mb-lg-0">
             <span class="number"><span class="countup text-primary">3298</span></span>
-            <span class="caption text-black-50"># of Buy Properties</span>
+            <span class="caption text-black-50">ملک فروشی</span>
           </div>
         </div>
         <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
           <div class="counter-wrap mb-5 mb-lg-0">
             <span class="number"><span class="countup text-primary">2181</span></span>
-            <span class="caption text-black-50"># of Sell Properties</span>
+            <span class="caption text-black-50">ملک اجاره‌ای</span>
           </div>
         </div>
         <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
           <div class="counter-wrap mb-5 mb-lg-0">
             <span class="number"><span class="countup text-primary">9316</span></span>
-            <span class="caption text-black-50"># of All Properties</span>
+            <span class="caption text-black-50">کل آگهی‌ها</span>
           </div>
         </div>
         <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
           <div class="counter-wrap mb-5 mb-lg-0">
             <span class="number"><span class="countup text-primary">7191</span></span>
-            <span class="caption text-black-50"># of Agents</span>
+            <span class="caption text-black-50">مشاوران فعال</span>
           </div>
         </div>
       </div>
@@ -287,25 +295,23 @@
   <div class="section">
     <div class="row justify-content-center footer-cta" data-aos="fade-up">
       <div class="col-lg-7 mx-auto text-center">
-        <h2 class="mb-4">Be a part of our growing real estate agents</h2>
+        <h2 class="mb-4">مشاور ملکی هستید؟ همین حالا ثبت‌نام کنید</h2>
         <p>
-          {% comment %} <a href="{% url 'register' %}" class="btn btn-primary text-white py-3 px-4"> {% endcomment %}
-            Apply for Real Estate agent
+          <a href="{% url 'user:register' %}" class="btn btn-primary text-white py-3 px-4">
+            ثبت‌نام به عنوان مشاور
           </a>
         </p>
       </div>
     </div>
   </div>
 
-  <!-- Agents -->
+  <!-- مشاوران ما -->
   <div class="section section-5 bg-light">
     <div class="container">
       <div class="row justify-content-center text-center mb-5">
         <div class="col-lg-6 mb-5">
-          <h2 class="font-weight-bold heading text-primary mb-4">Our Agents</h2>
-          <p class="text-black-50">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          </p>
+          <h2 class="font-weight-bold heading text-primary mb-4">مشاوران ما</h2>
+          <p class="text-black-50">با بهترین و تأییدشده‌ترین مشاوران ملکی آشنا شوید</p>
         </div>
       </div>
       <div class="row">
@@ -313,11 +319,11 @@
           <div class="h-100 person">
             <img src="{% static 'images/person_1-min.jpg' %}" alt="Image" class="img-fluid" />
             <div class="person-contents">
+              <h2 class="mb-0"><a href="#">علی محمدی</a></h2>
+              <span class="meta d-block mb-3">مشاور ملکی</span>
               <ul class="social list-unstyled list-inline dark-hover">
-                <li class="list-inline-item"><a href="#"><span class="icon-twitter"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-facebook"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
                 <li class="list-inline-item"><a href="#"><span class="icon-instagram"></span></a></li>
+                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
               </ul>
             </div>
           </div>
@@ -326,11 +332,11 @@
           <div class="h-100 person">
             <img src="{% static 'images/person_2-min.jpg' %}" alt="Image" class="img-fluid" />
             <div class="person-contents">
+              <h2 class="mb-0"><a href="#">سارا رضایی</a></h2>
+              <span class="meta d-block mb-3">مشاور ملکی</span>
               <ul class="social list-unstyled list-inline dark-hover">
-                <li class="list-inline-item"><a href="#"><span class="icon-twitter"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-facebook"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
                 <li class="list-inline-item"><a href="#"><span class="icon-instagram"></span></a></li>
+                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
               </ul>
             </div>
           </div>
@@ -339,11 +345,11 @@
           <div class="h-100 person">
             <img src="{% static 'images/person_3-min.jpg' %}" alt="Image" class="img-fluid" />
             <div class="person-contents">
+              <h2 class="mb-0"><a href="#">رضا کریمی</a></h2>
+              <span class="meta d-block mb-3">مشاور ملکی</span>
               <ul class="social list-unstyled list-inline dark-hover">
-                <li class="list-inline-item"><a href="#"><span class="icon-twitter"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-facebook"></span></a></li>
-                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
                 <li class="list-inline-item"><a href="#"><span class="icon-instagram"></span></a></li>
+                <li class="list-inline-item"><a href="#"><span class="icon-linkedin"></span></a></li>
               </ul>
             </div>
           </div>

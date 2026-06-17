@@ -35,16 +35,13 @@ class RegisterView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            return redirect(reverse_lazy("user:dashboard"))
+            return redirect("user:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        return redirect(reverse_lazy("user:dashboard")) #redirect('dashboard')
-
-    def form_invalid(self, form):
-        return self.render_to_response(self.get_context_data(form=form))
+        return redirect("user:dashboard")
     
     
 class LogoutUserView(View):

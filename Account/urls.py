@@ -19,11 +19,9 @@ urlpatterns = [
          LogoutUserView.as_view(),
          name="logout"),
 
-    path("dashboard/" ,
-         DashboardView.as_view(),
-         name="dashboard"),
+    path("dashboard/", DashboardView.as_view(), name="dashboard"),
     
-    
+
     path("create/" , 
          CreatePropertyView.as_view(), 
          name="property_create"),

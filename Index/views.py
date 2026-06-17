@@ -40,7 +40,7 @@ class PropertyListView(ListView):
         # searching filter
         q = self.request.GET.get('q')
         if q:
-            queryset = queryset.filter(title__icontains=q) | \
+            queryset = queryset.filter(name__icontains=q) | \
                        queryset.filter(city__icontains=q)
 
         # selling filter
