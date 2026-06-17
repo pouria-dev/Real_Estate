@@ -34,8 +34,7 @@
   <div class="hero">
     <div class="hero-slide">
       <div class="img overlay" style="background-image: url('{% static "images/hero_bg_3.jpg" %}')"></div>
-      <div class="img overlay" style="background-image: url('{% static "images/hero_bg_2.jpg" %}')"></div>
-      <div class="img overlay" style="background-image: url('{% static "images/hero_bg_1.jpg" %}')"></div>
+
     </div>
     <div class="container">
       <div class="row justify-content-center align-items-center">
@@ -80,12 +79,11 @@
                 <div class="property-content">
                   <div class="price mb-2"><span>{{ object.price }} تومان</span></div>
                   <div>
-                    <span class="d-block mb-2 text-black-50">{{ object.address }}</span>
+                    <span class="d-block mb-2 text-black-50">{{ object.city }}</span>
                     <span class="city d-block mb-3">{{ object.name }}</span>
                     <div class="specs d-flex mb-4">
                       <span class="d-block d-flex align-items-center me-3">
                         <span class="icon-bed me-2"></span>
-                        <span class="caption">{{ object.bedrooms }} اتاق</span>
                       </span>
                       <span class="d-block d-flex align-items-center">
                         <span class="icon-bath me-2"></span>
@@ -149,79 +147,6 @@
       </div>
     </div>
   </section>
-
-  <!-- نظرات کاربران -->
-  <div class="section sec-testimonials">
-    <div class="container">
-      <div class="row mb-5 align-items-center">
-        <div class="col-md-6">
-          <h2 class="font-weight-bold heading text-primary mb-4 mb-md-0">نظرات کاربران</h2>
-        </div>
-        <div class="col-md-6 text-md-end">
-          <div id="testimonial-nav">
-            <span class="prev" data-controls="prev">قبلی</span>
-            <span class="next" data-controls="next">بعدی</span>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-slider-wrap">
-        <div class="testimonial-slider">
-          <div class="item">
-            <div class="testimonial">
-              <img src="{% static 'images/person_1-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
-              <div class="rate">
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-              </div>
-              <h3 class="h5 text-primary mb-4">علی محمدی</h3>
-              <blockquote><p>&ldquo;با کمک این سایت خانه دلخواهم رو در کمتر از یک هفته پیدا کردم. واقعاً عالی بود.&rdquo;</p></blockquote>
-              <p class="text-black-50">خریدار ملک</p>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial">
-              <img src="{% static 'images/person_2-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
-              <div class="rate">
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-              </div>
-              <h3 class="h5 text-primary mb-4">سارا رضایی</h3>
-              <blockquote><p>&ldquo;آگهی ملکم رو گذاشتم و ظرف سه روز با چند مشتری جدی تماس گرفتن. توصیه می‌کنم.&rdquo;</p></blockquote>
-              <p class="text-black-50">فروشنده ملک</p>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial">
-              <img src="{% static 'images/person_3-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
-              <div class="rate">
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-              </div>
-              <h3 class="h5 text-primary mb-4">رضا کریمی</h3>
-              <blockquote><p>&ldquo;فیلترهای جستجو خیلی دقیق و کاربردی هستن. راحت تونستم ملک مناسب رو پیدا کنم.&rdquo;</p></blockquote>
-              <p class="text-black-50">مستاجر</p>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial">
-              <img src="{% static 'images/person_4-min.jpg' %}" alt="Image" class="img-fluid rounded-circle w-25 mb-4" />
-              <div class="rate">
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span><span class="icon-star text-warning"></span>
-                <span class="icon-star text-warning"></span>
-              </div>
-              <h3 class="h5 text-primary mb-4">مریم احمدی</h3>
-              <blockquote><p>&ldquo;به عنوان مشاور ملکی، این پلتفرم کمک زیادی به گسترش کارم کرده. مشتریان بیشتری دارم.&rdquo;</p></blockquote>
-              <p class="text-black-50">مشاور ملکی</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- درباره ما + آمار -->
   <div class="section section-4 bg-light">

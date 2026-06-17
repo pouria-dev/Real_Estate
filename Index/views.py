@@ -1,13 +1,15 @@
 from django.shortcuts import render , get_object_or_404
 from django.views.generic import ListView , DetailView
 from .models import Property
+from django.views.generic.base import TemplateView
 
-class HomeView(ListView):
-    model = Property
+class HomeView(TemplateView):
     template_name = "index.html"
-    context_object_name = "properties"
 
-
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["properties"] = Property.objects.all()
+        return context
 
 class DetailPropertyView(DetailView): 
     model = Property
