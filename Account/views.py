@@ -53,6 +53,17 @@ class LogoutUserView(View):
 
 class DashboardView(LoginRequiredMixin,TemplateView):
     template_name = "dashboard.html"
+    login_url = 'user:login'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        my_listings = Property.objects.filter(owner=user).order_by('-created_at')
+        context['my_listings'] = my_listings
+        context['my_listings_count'] = my_listings.count()
+
+        return context
 
 class CreatePropertyView(LoginRequiredMixin,FormView):
     template_name = "createproperty.html"
