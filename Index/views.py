@@ -2,6 +2,7 @@ from django.shortcuts import render , get_object_or_404
 from django.views.generic import ListView , DetailView
 from .models import Property
 from django.views.generic.base import TemplateView
+from Account.models import MyUser
 
 class HomeView(TemplateView):
     template_name = "index.html"

@@ -18,7 +18,7 @@
 		setTimeout(function(){
 
 			var hasChildrens = document.querySelector('.site-mobile-menu').querySelectorAll(' .has-children');
-
+			document.querySelector('.property-slider')
 			var counter = 0;
 			hasChildrens.forEach( hasChild => {
 				

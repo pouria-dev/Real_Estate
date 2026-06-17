@@ -27,7 +27,6 @@ class MyUserManager(BaseUserManager):
 class MyUser(AbstractBaseUser, PermissionsMixin):
 
     class Role(models.TextChoices):
-        BUYER = 'buyer', 'خریدار'
         OWNER = 'owner', 'مالک'
         AGENT = 'agent', 'مشاور ملکی'
 
@@ -47,7 +46,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         verbose_name="نقش",
         max_length=10,
         choices=Role.choices,
-        default=Role.BUYER
+        default=Role.OWNER
     )
 
     avatar = models.ImageField(

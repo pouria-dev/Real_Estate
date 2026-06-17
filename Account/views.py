@@ -22,8 +22,8 @@ class LoginView(FormView):
 
     def form_valid(self, form):
         login(self.request, form.get_user())
-        next_url = self.request.GET.get('next', 'dashboard')
-        return redirect(next_url)
+        
+        return redirect(reverse_lazy("user:dashboard"))
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
