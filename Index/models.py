@@ -35,6 +35,8 @@ class Property(models.Model):
         verbose_name="قیمت" , 
         default=0000
     )
+    
+    suggestion = models.BooleanField(default=False) 
 
     created_at = models.DateTimeField(
         auto_now_add=True

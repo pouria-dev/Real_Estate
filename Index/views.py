@@ -9,7 +9,7 @@ class HomeView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["properties"] = Property.objects.all()
+        context["properties"] = Property.objects.filter(suggestion=True)
         return context
 
 class DetailPropertyView(DetailView): 

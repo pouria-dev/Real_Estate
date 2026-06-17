@@ -72,7 +72,7 @@
           <div class="property-slider-wrap">
             <div class="property-slider">
               {% for object in properties %}
-              <div class="property-item">
+                <div class="property-item">
                 <a href="{% url 'index:property' object.pk %}" class="img">
                   <img src="{{ object.image.url }}" alt="{{ object.name }}" class="img-fluid" />
                 </a>
@@ -94,8 +94,9 @@
                   </div>
                 </div>
               </div>
+                
               {% empty %}
-              <p class="text-muted text-center">هنوز آگهی‌ای ثبت نشده.</p>
+              <p class="text-muted text-center">هنوز آگهی‌ای پیشنهادی ثبت نشده.</p>
               {% endfor %}
             </div>
             <div id="property-nav" class="controls" tabindex="0" aria-label="Carousel Navigation">
