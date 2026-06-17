@@ -8,6 +8,8 @@ from Index.models import Property
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import TemplateView
+from django.views import View
+from django.contrib.auth import logout
 
 class LoginView(FormView):
     template_name = 'login.html'
@@ -15,7 +17,7 @@ class LoginView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            pass # return redirect('dashboard')
+            return redirect(reverse_lazy("user:dashboard"))
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
@@ -33,16 +35,24 @@ class RegisterView(FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            return redirect(reverse_lazy("index:home"))
+            return redirect(reverse_lazy("user:dashboard"))
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        return redirect(reverse_lazy("index:home")) #redirect('dashboard')
+        return redirect(reverse_lazy("user:dashboard")) #redirect('dashboard')
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form))
+    
+    
+class LogoutUserView(View):
+    
+    def get(self,request):
+        logout(request) 
+        return redirect(reverse_lazy("index:home"))
+        
 
 class DashboardView(LoginRequiredMixin,TemplateView):
     template_name = "dashboard.html"

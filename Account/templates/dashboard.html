@@ -69,33 +69,12 @@
                 <span>🏠</span> آگهی‌های من
               </a>
             </li> {% endcomment %}
-            {% comment %} <li class="mb-1">
-              <a href="{% url 'index:list_properies' %}"
-                 class="d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-decoration-none text-dark">
-                <span>➕</span> ثبت آگهی جدید
-              </a>
-            </li> {% endcomment %}
+              
 
-            <li class="mb-1">
-              <a href="#"
-                 class="d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-decoration-none text-dark">
-                <span>❤️</span> ذخیره‌شده‌ها
-              </a>
-            </li>
-            <li class="mb-1">
-              <a href="#"
-                 class="d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-decoration-none text-dark">
-                <span>✉️</span> پیام‌ها
-              </a>
-            </li>
-            <li class="mb-1">
-              <a href="#"
-                 class="d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-decoration-none text-dark">
-                <span>⚙️</span> تنظیمات
-              </a>
-            </li>
+            
+            
             <li class="mt-3">
-              {% comment %} <a href="{% url 'logout' %}" {% endcomment %} 
+              <a href="{% url 'user:logout' %}"
                  class="d-flex align-items-center gap-2 px-3 py-2 rounded-3 text-decoration-none text-danger">
                 <span>🚪</span> خروج
               </a>
